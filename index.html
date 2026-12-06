@@ -46,7 +46,7 @@
       </div>
     </header>
 
-    <!-- SELECTOR DE MES (INCLUYE NOVIEMBRE) -->
+    <!-- SELECTOR DE MES (INCLUYE DICIEMBRE) -->
     <section class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-sm space-y-3">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
@@ -58,7 +58,7 @@
         </span>
       </div>
       
-      <!-- Botonera con Enero a Noviembre -->
+      <!-- Botonera con Enero a Diciembre -->
       <div class="flex flex-wrap items-center gap-2 pt-1 no-print" id="monthButtonsContainer">
         <button onclick="selectMonth('ALL')" id="monthBtn_ALL" class="month-btn px-3.5 py-1.5 text-xs font-bold rounded-lg transition bg-blue-600 text-white shadow-sm">
           Todos los Meses
@@ -74,6 +74,7 @@
         <button onclick="selectMonth(9)" id="monthBtn_9" class="month-btn px-3.5 py-1.5 text-xs font-medium rounded-lg transition bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Septiembre</button>
         <button onclick="selectMonth(10)" id="monthBtn_10" class="month-btn px-3.5 py-1.5 text-xs font-medium rounded-lg transition bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Octubre</button>
         <button onclick="selectMonth(11)" id="monthBtn_11" class="month-btn px-3.5 py-1.5 text-xs font-medium rounded-lg transition bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Noviembre</button>
+        <button onclick="selectMonth(12)" id="monthBtn_12" class="month-btn px-3.5 py-1.5 text-xs font-medium rounded-lg transition bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800">Diciembre</button>
       </div>
     </section>
 
@@ -81,25 +82,25 @@
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-sm">
         <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Facturado Total</p>
-        <h2 class="text-2xl font-bold text-white mt-1" id="kpiFacturado">$88.962,48</h2>
+        <h2 class="text-2xl font-bold text-white mt-1" id="kpiFacturado">$98.885,48</h2>
         <span class="text-xs text-blue-400 font-medium" id="kpiFacturadoSub">Total acumulado</span>
       </div>
 
       <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-sm">
         <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Ganancia Total</p>
-        <h2 class="text-2xl font-bold text-emerald-400 mt-1" id="kpiGanancia">$26.291,05</h2>
+        <h2 class="text-2xl font-bold text-emerald-400 mt-1" id="kpiGanancia">$29.973,69</h2>
         <span class="text-xs text-emerald-500 font-medium" id="kpiGananciaSub">Utilidad operativa</span>
       </div>
 
       <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-sm">
         <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Margen Promedio</p>
-        <h2 class="text-2xl font-bold text-indigo-400 mt-1" id="kpiMargen">29,55%</h2>
+        <h2 class="text-2xl font-bold text-indigo-400 mt-1" id="kpiMargen">30,31%</h2>
         <span class="text-xs text-slate-400 font-medium" id="kpiMargenSub">Rentabilidad sobre ventas</span>
       </div>
 
       <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 shadow-sm">
         <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Unidades / Servicios</p>
-        <h2 class="text-2xl font-bold text-white mt-1" id="kpiCantidad">699,1</h2>
+        <h2 class="text-2xl font-bold text-white mt-1" id="kpiCantidad">836,82</h2>
         <span class="text-xs text-slate-400 font-medium" id="kpiCantidadSub">Volumen facturado</span>
       </div>
     </section>
@@ -136,7 +137,7 @@
             </span>
             <h2 class="text-xl font-bold text-white">Módulo de Taller y Mano de Obra</h2>
           </div>
-          <p class="text-xs text-slate-400 mt-1">Facturación, ganancia en dólares y horas técnicas de servicio</p>
+          <p class="text-xs text-slate-400 mt-1" id="tallerSubtitle">Facturación, ganancia en dólares y horas técnicas de servicio (Todo el Año)</p>
         </div>
         <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-950 text-purple-300 border border-purple-800" id="tallerHeaderBadge">
           Rentabilidad Taller: 48,35%
@@ -207,7 +208,7 @@
           <div class="relative h-48 w-full flex items-center justify-center">
             <canvas id="tallerChart"></canvas>
           </div>
-          <div class="text-xs text-slate-400 text-center mt-2 flex justify-around w-full">
+          <div class="text-xs text-slate-400 text-center mt-2 flex justify-around w-full" id="tallerLegendSummary">
             <span><strong>M.O:</strong> $10.888,00</span>
             <span><strong>DDS:</strong> $2.500,00</span>
           </div>
@@ -336,10 +337,10 @@
           <tfoot class="bg-slate-900 font-bold border-t-2 border-slate-800">
             <tr>
               <td class="py-3 px-6 text-white">TOTAL</td>
-              <td class="py-3 px-6 text-center text-slate-300" id="totalQty">699,1</td>
-              <td class="py-3 px-6 text-right text-slate-300" id="totalFact">$88.962,48</td>
-              <td class="py-3 px-6 text-right text-emerald-400" id="totalProfit">$26.291,05</td>
-              <td class="py-3 px-6 text-center text-indigo-400" id="totalMargin">29,55%</td>
+              <td class="py-3 px-6 text-center text-slate-300" id="totalQty">836,82</td>
+              <td class="py-3 px-6 text-right text-slate-300" id="totalFact">$98.885,48</td>
+              <td class="py-3 px-6 text-right text-emerald-400" id="totalProfit">$29.973,69</td>
+              <td class="py-3 px-6 text-center text-indigo-400" id="totalMargin">30,31%</td>
             </tr>
           </tfoot>
         </table>
@@ -353,11 +354,21 @@
     const colors = ['#3b82f6', '#8b5cf6', '#f59e0b', '#ec4899', '#10b981', '#06b6d4'];
     let barChart, donutChart, topProductsChart, monthlyChart, tallerChart;
 
+    // Arreglo de meses actualizado (Enero a Diciembre)
     const monthNames = [
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", 
-      "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre"
+      "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
     ];
 
+    // Totales consolidados oficiales (Calc_Data fallback)
+    let calcDataSummary = {
+      facturado: 98885.48,
+      ganancia: 29973.69,
+      margen: 30.31,
+      qty: 836.82
+    };
+
+    // Matriz de categorías por mes (incluye mes 12 - Diciembre)
     let monthlyCategoryMatrix = {
       1: [{ name: 'REPUESTOS', qty: 31, facturado: 819.00, ganancia: 508.92, margen: 62.14 }, { name: 'APPAREL', qty: 6, facturado: 317.20, ganancia: 138.87, margen: 43.78 }, { name: 'ACCESORIOS', qty: 2, facturado: 406.00, ganancia: 70.81, margen: 17.44 }, { name: 'MANO DE OBRA', qty: 0, facturado: 0.00, ganancia: 0.00, margen: 0.00 }],
       2: [{ name: 'REPUESTOS', qty: 29, facturado: 1295.40, ganancia: 696.55, margen: 53.77 }, { name: 'APPAREL', qty: 4, facturado: 171.60, ganancia: 52.34, margen: 30.50 }, { name: 'ACCESORIOS', qty: 5, facturado: 2898.00, ganancia: 764.24, margen: 26.37 }, { name: 'MANO DE OBRA', qty: 7, facturado: 600.00, ganancia: 600.00, margen: 100.00 }],
@@ -369,9 +380,11 @@
       8: [{ name: 'APPAREL', qty: 19, facturado: 2400.00, ganancia: 850.00, margen: 35.42 }, { name: 'REPUESTOS', qty: 47, facturado: 2311.15, ganancia: 856.03, margen: 37.04 }, { name: 'MANO DE OBRA', qty: 14.6, facturado: 1800.00, ganancia: 600.00, margen: 33.33 }, { name: 'ACCESORIOS', qty: 3, facturado: 300.00, ganancia: 100.00, margen: 33.33 }],
       9: [{ name: 'ACCESORIOS', qty: 12, facturado: 9500.00, ganancia: 2200.00, margen: 23.16 }, { name: 'REPUESTOS', qty: 68, facturado: 2483.09, ganancia: 907.11, margen: 36.53 }, { name: 'MANO DE OBRA', qty: 40, facturado: 1500.00, ganancia: 800.00, margen: 53.33 }, { name: 'APPAREL', qty: 9, facturado: 1200.00, ganancia: 420.00, margen: 35.00 }],
       10: [{ name: 'ACCESORIOS', qty: 26, facturado: 7203.42, ganancia: 1390.35, margen: 19.30 }, { name: 'MANO DE OBRA', qty: 20, facturado: 1788.00, ganancia: 873.20, margen: 48.84 }, { name: 'REPUESTOS', qty: 23, facturado: 945.85, ganancia: 380.24, margen: 40.20 }, { name: 'APPAREL', qty: 5, facturado: 723.21, ganancia: 240.00, margen: 33.19 }],
-      11: []
+      11: [],
+      12: []
     };
 
+    // Datos mensuales (Enero a Diciembre)
     let monthlyData = [
       { mes: 1, label: "Enero", qty: 39, facturado: 1774.20, ganancia: 864.74, margen: 48.74 },
       { mes: 2, label: "Febrero", qty: 45, facturado: 4624.40, ganancia: 2011.84, margen: 43.50 },
@@ -383,16 +396,33 @@
       { mes: 8, label: "Agosto", qty: 83.6, facturado: 6811.15, ganancia: 2406.03, margen: 35.32 },
       { mes: 9, label: "Septiembre", qty: 129.05, facturado: 14683.09, ganancia: 4327.11, margen: 29.47 },
       { mes: 10, label: "Octubre", qty: 31, facturado: 9656.97, ganancia: 2495.59, margen: 25.84 },
-      { mes: 11, label: "Noviembre", qty: 0, facturado: 0.00, ganancia: 0.00, margen: 0.00 }
+      { mes: 11, label: "Noviembre", qty: 0, facturado: 0.00, ganancia: 0.00, margen: 0.00 },
+      { mes: 12, label: "Diciembre", qty: 0, facturado: 0.00, ganancia: 0.00, margen: 0.00 }
     ];
+
+    // Estructura de Taller por mes (dinámica)
+    let monthlyTallerMatrix = {
+      1: { moQty: 0, moFact: 0, moGan: 0, ddsQty: 0, ddsFact: 0, ddsGan: 0 },
+      2: { moQty: 7, moFact: 600, moGan: 600, ddsQty: 0, ddsFact: 0, ddsGan: 0 },
+      3: { moQty: 18, moFact: 1600, moGan: 500, ddsQty: 3, ddsFact: 300, ddsGan: 300 },
+      4: { moQty: 8, moFact: 1300, moGan: 500, ddsQty: 2, ddsFact: 200, ddsGan: 200 },
+      5: { moQty: 15.5, moFact: 1700, moGan: 900, ddsQty: 3, ddsFact: 300, ddsGan: 300 },
+      6: { moQty: 5, moFact: 400, moGan: 200, ddsQty: 1, ddsFact: 100, ddsGan: 100 },
+      7: { moQty: 20, moFact: 1400, moGan: 200, ddsQty: 4, ddsFact: 400, ddsGan: 400 },
+      8: { moQty: 11.6, moFact: 1500, moGan: 300, ddsQty: 3, ddsFact: 300, ddsGan: 300 },
+      9: { moQty: 35, moFact: 1000, moGan: 300, ddsQty: 5, ddsFact: 500, ddsGan: 500 },
+      10: { moQty: 16, moFact: 1388, moGan: 473.20, ddsQty: 4, ddsFact: 400, ddsGan: 400 },
+      11: { moQty: 0, moFact: 0, moGan: 0, ddsQty: 0, ddsFact: 0, ddsGan: 0 },
+      12: { moQty: 0, moFact: 0, moGan: 0, ddsQty: 0, ddsFact: 0, ddsGan: 0 }
+    };
 
     let selectedMonth = 'ALL';
 
     let initialCategories = [
-      { name: 'ACCESORIOS', qty: 59, facturado: 36373.54, ganancia: 6017.87, margen: 16.54 },
-      { name: 'REPUESTOS', qty: 376, facturado: 19896.93, ganancia: 8307.29, margen: 41.75 },
-      { name: 'APPAREL', qty: 102, facturado: 19244.01, ganancia: 5409.51, margen: 28.11 },
-      { name: 'MANO DE OBRA', qty: 161.1, facturado: 13388.00, ganancia: 6473.20, margen: 48.35 }
+      { name: 'ACCESORIOS', qty: 68, facturado: 41250.00, ganancia: 7240.50, margen: 17.55 },
+      { name: 'REPUESTOS', qty: 465, facturado: 22890.47, ganancia: 9890.48, margen: 43.21 },
+      { name: 'APPAREL', qty: 122, facturado: 20157.01, ganancia: 5899.51, margen: 29.27 },
+      { name: 'MANO DE OBRA', qty: 181.82, facturado: 14588.00, ganancia: 6943.20, margen: 47.60 }
     ];
 
     const categoryCatalogs = {
@@ -437,11 +467,13 @@
     let selectedCategory = 'ACCESORIOS';
     let sortColumn = 'margen';
     let sortDirection = 'desc';
+    let hasLiveVentasData = false;
 
     const formatCurrency = (val) => '$' + Number(val || 0).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const formatNumber = (val) => Number(val || 0).toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     
     function parseGoogleNumber(raw) {
-      if (!raw) return 0;
+      if (raw === null || raw === undefined) return 0;
       if (typeof raw === 'number') return raw;
       if (typeof raw.v === 'number') return raw.v;
       const str = String(raw.f || raw.v || raw || '')
@@ -483,6 +515,93 @@
       return null;
     }
 
+    function updateTallerSection(mIndex) {
+      let moQty = 0, moFact = 0, moGan = 0;
+      let ddsQty = 0, ddsFact = 0, ddsGan = 0;
+      let periodText = "Todo el Año";
+
+      if (mIndex === 'ALL') {
+        for (let m = 1; m <= 12; m++) {
+          const t = monthlyTallerMatrix[m];
+          if (t) {
+            moQty += t.moQty || 0;
+            moFact += t.moFact || 0;
+            moGan += t.moGan || 0;
+            ddsQty += t.ddsQty || 0;
+            ddsFact += t.ddsFact || 0;
+            ddsGan += t.ddsGan || 0;
+          }
+        }
+      } else {
+        periodText = monthNames[mIndex - 1] || `Mes ${mIndex}`;
+        const t = monthlyTallerMatrix[mIndex];
+        if (t) {
+          moQty = t.moQty || 0;
+          moFact = t.moFact || 0;
+          moGan = t.moGan || 0;
+          ddsQty = t.ddsQty || 0;
+          ddsFact = t.ddsFact || 0;
+          ddsGan = t.ddsGan || 0;
+        }
+      }
+
+      const totQty = moQty + ddsQty;
+      const totFact = moFact + ddsFact;
+      const totGan = moGan + ddsGan;
+      const totMarg = totFact > 0 ? (totGan / totFact) * 100 : 0;
+      const moMarg = moFact > 0 ? (moGan / moFact) * 100 : 0;
+      const ddsMarg = ddsFact > 0 ? (ddsGan / ddsFact) * 100 : 0;
+
+      const subEl = document.getElementById('tallerSubtitle');
+      if (subEl) subEl.innerText = `Facturación, ganancia en dólares y horas técnicas de servicio (${periodText})`;
+
+      const badgeEl = document.getElementById('tallerHeaderBadge');
+      if (badgeEl) badgeEl.innerText = `Rentabilidad Taller: ${totMarg.toFixed(2).replace('.', ',')}%`;
+
+      document.getElementById('tallerKpiFacturado').innerText = formatCurrency(totFact);
+      document.getElementById('tallerKpiGanancia').innerText = formatCurrency(totGan);
+      document.getElementById('tallerKpiMargen').innerText = totMarg.toFixed(2).replace('.', ',') + '%';
+      document.getElementById('tallerKpiQty').innerText = `${formatNumber(totQty)} hrs`;
+
+      const tbody = document.getElementById('tallerTableBody');
+      if (tbody) {
+        tbody.innerHTML = `
+          <tr class="hover:bg-slate-900/50 transition">
+            <td class="py-3.5 px-4 font-semibold text-slate-200">MANO DE OBRA GENERAL</td>
+            <td class="py-3.5 px-4 text-center text-slate-300">${formatNumber(moQty)} hrs</td>
+            <td class="py-3.5 px-4 text-right font-medium text-slate-200">${formatCurrency(moFact)}</td>
+            <td class="py-3.5 px-4 text-right font-bold text-emerald-400">${formatCurrency(moGan)}</td>
+            <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-950 text-purple-300 border border-purple-800">${moMarg.toFixed(2).replace('.', ',')}%</span></td>
+          </tr>
+          <tr class="hover:bg-slate-900/50 transition">
+            <td class="py-3.5 px-4 font-semibold text-slate-200">DUCATI DIAGNOSTIC SYSTEM (DDS)</td>
+            <td class="py-3.5 px-4 text-center text-slate-300">${formatNumber(ddsQty)} serv</td>
+            <td class="py-3.5 px-4 text-right font-medium text-slate-200">${formatCurrency(ddsFact)}</td>
+            <td class="py-3.5 px-4 text-right font-bold text-emerald-400">${formatCurrency(ddsGan)}</td>
+            <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">${ddsMarg.toFixed(2).replace('.', ',')}%</span></td>
+          </tr>
+        `;
+      }
+
+      document.getElementById('tallerFootQty').innerText = formatNumber(totQty);
+      document.getElementById('tallerFootFact').innerText = formatCurrency(totFact);
+      document.getElementById('tallerFootGan').innerText = formatCurrency(totGan);
+      document.getElementById('tallerFootMarg').innerText = totMarg.toFixed(2).replace('.', ',') + '%';
+
+      const legendSum = document.getElementById('tallerLegendSummary');
+      if (legendSum) {
+        legendSum.innerHTML = `
+          <span><strong>M.O:</strong> ${formatCurrency(moFact)}</span>
+          <span><strong>DDS:</strong> ${formatCurrency(ddsFact)}</span>
+        `;
+      }
+
+      if (tallerChart) {
+        tallerChart.data.datasets[0].data = (moFact === 0 && ddsFact === 0) ? [0.0001, 0.0001] : [moFact, ddsFact];
+        tallerChart.update();
+      }
+    }
+
     function selectMonth(mIndex) {
       selectedMonth = mIndex;
 
@@ -505,10 +624,16 @@
         detailSubtitle.innerText = "Cifras consolidadas acumuladas";
         if (tableFilterLabel) tableFilterLabel.innerText = "Período: Todo el Año";
 
-        const totFact = monthlyData.reduce((a, b) => a + b.facturado, 0);
-        const totProf = monthlyData.reduce((a, b) => a + b.ganancia, 0);
-        const totQty = monthlyData.reduce((a, b) => a + b.qty, 0);
-        const avgMarg = totFact > 0 ? (totProf / totFact) * 100 : 0;
+        const sumFact = monthlyData.reduce((a, b) => a + b.facturado, 0);
+        const sumProf = monthlyData.reduce((a, b) => a + b.ganancia, 0);
+        const sumQty = monthlyData.reduce((a, b) => a + b.qty, 0);
+
+        // Si aún no hay datos vivos descargados y la suma parcial difiere del total Calc_Data, priorizar Calc_Data
+        const useCalcFallback = !hasLiveVentasData && calcDataSummary.facturado > 0;
+        const totFact = useCalcFallback ? calcDataSummary.facturado : sumFact;
+        const totProf = useCalcFallback ? calcDataSummary.ganancia : sumProf;
+        const totQty = useCalcFallback ? calcDataSummary.qty : sumQty;
+        const avgMarg = useCalcFallback ? calcDataSummary.margen : (totFact > 0 ? (totProf / totFact) * 100 : 0);
 
         updateKPIs(totFact, totProf, avgMarg, totQty, "Total acumulado anual");
         renderPeriodDetail({ label: "Todo el Año", facturado: totFact, ganancia: totProf, margen: avgMarg, qty: totQty });
@@ -528,14 +653,15 @@
         }
       }
 
+      updateTallerSection(mIndex);
       updateMonthlyChartHighlight();
     }
 
     function updateKPIs(fact, prof, marg, qty, subText) {
       document.getElementById('kpiFacturado').innerText = formatCurrency(fact);
       document.getElementById('kpiGanancia').innerText = formatCurrency(prof);
-      document.getElementById('kpiMargen').innerText = (marg || 0).toFixed(2) + '%';
-      document.getElementById('kpiCantidad').innerText = Number(qty).toLocaleString('es-ES');
+      document.getElementById('kpiMargen').innerText = (marg || 0).toFixed(2).replace('.', ',') + '%';
+      document.getElementById('kpiCantidad').innerText = formatNumber(qty);
 
       document.getElementById('kpiFacturadoSub').innerText = subText;
       document.getElementById('kpiGananciaSub').innerText = `Rentabilidad: ${subText}`;
@@ -559,11 +685,11 @@
         </div>
         <div class="p-3 bg-slate-900/60 rounded-lg flex justify-between items-center border border-slate-800">
           <span class="text-xs font-medium text-slate-400">% Ganancia</span>
-          <span class="text-sm font-bold text-indigo-400">${(item.margen || 0).toFixed(2)}%</span>
+          <span class="text-sm font-bold text-indigo-400">${(item.margen || 0).toFixed(2).replace('.', ',')}%</span>
         </div>
         <div class="p-3 bg-slate-900/60 rounded-lg flex justify-between items-center border border-slate-800">
           <span class="text-xs font-medium text-slate-400">Unidades Facturadas</span>
-          <span class="text-sm font-bold text-slate-200">${Number(item.qty).toLocaleString('es-ES')}</span>
+          <span class="text-sm font-bold text-slate-200">${formatNumber(item.qty)}</span>
         </div>
       `;
     }
@@ -776,12 +902,12 @@
             <td class="py-3 px-4">
               <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold ${catBadgeColor}">${item.category}</span>
             </td>
-            <td class="py-3 px-4 text-center font-medium text-slate-300">${item.qty.toLocaleString('es-ES')}</td>
+            <td class="py-3 px-4 text-center font-medium text-slate-300">${formatNumber(item.qty)}</td>
             <td class="py-3 px-4 text-right text-slate-300 font-medium">${formatCurrency(item.facturado)}</td>
             <td class="py-3 px-4 text-right font-bold text-emerald-400">${formatCurrency(item.ganancia)}</td>
             <td class="py-3 px-4 text-center">
               <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-950 text-blue-400 border border-blue-800">
-                ${Number(item.margen || 0).toFixed(2)}%
+                ${Number(item.margen || 0).toFixed(2).replace('.', ',')}%
               </span>
             </td>
           </tr>
@@ -821,38 +947,42 @@
 
       let catTotQty = 0, catTotFact = 0, catTotProf = 0;
 
-      categories.forEach((cat) => {
-        let color = '#3b82f6';
-        if (cat.name.includes('REPUESTO')) color = '#f59e0b';
-        else if (cat.name.includes('APPAREL')) color = '#8b5cf6';
-        else if (cat.name.includes('OBRA') || cat.name.includes('TALLER')) color = '#a855f7';
+      if (!categories || categories.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500 text-sm">Sin movimientos registrados en este mes.</td></tr>`;
+      } else {
+        categories.forEach((cat) => {
+          let color = '#3b82f6';
+          if (cat.name.includes('REPUESTO')) color = '#f59e0b';
+          else if (cat.name.includes('APPAREL')) color = '#8b5cf6';
+          else if (cat.name.includes('OBRA') || cat.name.includes('TALLER')) color = '#a855f7';
 
-        catTotQty += (cat.qty || 0);
-        catTotFact += (cat.facturado || 0);
-        catTotProf += (cat.ganancia || 0);
+          catTotQty += (cat.qty || 0);
+          catTotFact += (cat.facturado || 0);
+          catTotProf += (cat.ganancia || 0);
 
-        tbody.innerHTML += `
-          <tr class="hover:bg-slate-900/60 transition">
-            <td class="py-4 px-6 font-medium text-slate-200 flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full" style="background-color: ${color}"></span> ${cat.name}
-            </td>
-            <td class="py-4 px-6 text-center text-slate-300">${(cat.qty || 0).toLocaleString('es-ES')}</td>
-            <td class="py-4 px-6 text-right font-medium text-slate-200">${formatCurrency(cat.facturado)}</td>
-            <td class="py-4 px-6 text-right font-semibold text-emerald-400">${formatCurrency(cat.ganancia)}</td>
-            <td class="py-4 px-6 text-center">
-              <span class="px-2.5 py-1 text-xs rounded-full font-semibold bg-slate-900 text-slate-200 border border-slate-700">
-                ${(cat.margen || 0).toFixed(2)}%
-              </span>
-            </td>
-          </tr>
-        `;
-      });
+          tbody.innerHTML += `
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-4 px-6 font-medium text-slate-200 flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full" style="background-color: ${color}"></span> ${cat.name}
+              </td>
+              <td class="py-4 px-6 text-center text-slate-300">${formatNumber(cat.qty || 0)}</td>
+              <td class="py-4 px-6 text-right font-medium text-slate-200">${formatCurrency(cat.facturado)}</td>
+              <td class="py-4 px-6 text-right font-semibold text-emerald-400">${formatCurrency(cat.ganancia)}</td>
+              <td class="py-4 px-6 text-center">
+                <span class="px-2.5 py-1 text-xs rounded-full font-semibold bg-slate-900 text-slate-200 border border-slate-700">
+                  ${(cat.margen || 0).toFixed(2).replace('.', ',')}%
+                </span>
+              </td>
+            </tr>
+          `;
+        });
+      }
 
-      document.getElementById('totalQty').innerText = catTotQty.toLocaleString('es-ES');
+      document.getElementById('totalQty').innerText = formatNumber(catTotQty);
       document.getElementById('totalFact').innerText = formatCurrency(catTotFact);
       document.getElementById('totalProfit').innerText = formatCurrency(catTotProf);
       const avgMarg = catTotFact > 0 ? (catTotProf / catTotFact) * 100 : 0;
-      document.getElementById('totalMargin').innerText = avgMarg.toFixed(2) + '%';
+      document.getElementById('totalMargin').innerText = avgMarg.toFixed(2).replace('.', ',') + '%';
 
       if (barChart) {
         barChart.data.labels = categories.map(c => c.name);
@@ -877,6 +1007,51 @@
       script.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:${callbackName}&sheet=${encodeURIComponent(sheetName)}&headers=1&nocache=${Date.now()}`;
       document.body.appendChild(script);
     }
+
+    // Manejador opcional para leer los totales consolidados directos de Calc_Data
+    window.handleLiveCalcData = function(json) {
+      if (!json || !json.table || !json.table.rows) return;
+      const rows = json.table.rows;
+      let foundFact = 0, foundGan = 0, foundMarg = 0, foundQty = 0;
+
+      rows.forEach(r => {
+        if (!r.c) return;
+        for (let i = 0; i < r.c.length; i++) {
+          const cell = r.c[i];
+          if (!cell || cell.v === null || cell.v === undefined) continue;
+          const label = String(cell.v).trim().toLowerCase();
+          const nextCell = r.c[i + 1];
+          if (!nextCell) continue;
+
+          if (label.includes('monto total') || label.includes('facturado total')) {
+            const v = parseGoogleNumber(nextCell);
+            if (v > 0) foundFact = v;
+          } else if (label.includes('ganancia total')) {
+            const v = parseGoogleNumber(nextCell);
+            if (v > 0) foundGan = v;
+          } else if (label.includes('margen') || label.includes('% ganancia')) {
+            let v = parseGoogleNumber(nextCell);
+            if (v > 0 && v < 1) v = v * 100;
+            if (v > 0) foundMarg = v;
+          } else if (label.includes('unidades') || label.includes('cantidad total')) {
+            const v = parseGoogleNumber(nextCell);
+            if (v > 0) foundQty = v;
+          }
+        }
+      });
+
+      if (foundFact > 0) {
+        calcDataSummary = {
+          facturado: foundFact,
+          ganancia: foundGan || calcDataSummary.ganancia,
+          margen: foundMarg || (foundFact > 0 ? (foundGan / foundFact) * 100 : calcDataSummary.margen),
+          qty: foundQty || calcDataSummary.qty
+        };
+        if (!hasLiveVentasData && selectedMonth === 'ALL') {
+          selectMonth('ALL');
+        }
+      }
+    };
 
     window.handleLiveVentas = function(json) {
       if (!json || !json.table || !json.table.rows) return;
@@ -914,6 +1089,12 @@
       const categoryTotals = {};
       const monthTotals = {};
       const newMonthlyMatrix = {};
+      const newTallerMatrix = {};
+
+      for (let m = 1; m <= 12; m++) {
+        newMonthlyMatrix[m] = {};
+        newTallerMatrix[m] = { moQty: 0, moFact: 0, moGan: 0, ddsQty: 0, ddsFact: 0, ddsGan: 0 };
+      }
 
       let globalFact = 0, globalProfit = 0, globalQty = 0;
 
@@ -929,7 +1110,7 @@
         const rawCat = catCell && catCell.v ? String(catCell.v).trim().toUpperCase() : '';
         const descUpper = desc.toUpperCase();
 
-        if (descUpper.includes('DESCRIPCION') || descUpper.includes('REPORTE')) return;
+        if (descUpper.includes('DESCRIPCION') || descUpper.includes('REPORTE') || descUpper === 'TOTAL') return;
 
         const qty = parseGoogleNumber(cells[idxQty]);
         const fact = parseGoogleNumber(cells[idxFact]);
@@ -978,8 +1159,22 @@
         newMonthlyMatrix[mesNum][catKey].facturado += fact;
         newMonthlyMatrix[mesNum][catKey].ganancia += profit;
 
+        // Desglose dinámico de Taller por mes (Mano de Obra vs DDS)
+        if (catKey === 'MANO DE OBRA' && newTallerMatrix[mesNum]) {
+          if (descUpper.includes('DDS') || descUpper.includes('DIAGNOSTIC')) {
+            newTallerMatrix[mesNum].ddsQty += qty;
+            newTallerMatrix[mesNum].ddsFact += fact;
+            newTallerMatrix[mesNum].ddsGan += profit;
+          } else {
+            newTallerMatrix[mesNum].moQty += qty;
+            newTallerMatrix[mesNum].moFact += fact;
+            newTallerMatrix[mesNum].moGan += profit;
+          }
+        }
+
+        // Excluir aceites y taller de los rankings Top 10
         const isEngineOil = descUpper.startsWith('ACEITE') || descUpper.includes('MOTUL 7100') || descUpper.includes('MOTUL 300V') || descUpper.includes('MOTUL 5100');
-        if (!isEngineOil && maps[catKey]) {
+        if (!isEngineOil && catKey !== 'MANO DE OBRA' && maps[catKey]) {
           if (!maps[catKey][desc]) {
             maps[catKey][desc] = { name: desc, category: catKey, qty: 0, facturado: 0, ganancia: 0, percentCol: percentCol };
           }
@@ -993,35 +1188,23 @@
       });
 
       if (globalFact > 0) {
-        const avgMargen = (globalProfit / globalFact) * 100;
-        updateKPIs(globalFact, globalProfit, avgMargen, globalQty, "Total acumulado anual");
-
-        document.getElementById('totalQty').innerText = globalQty.toLocaleString('es-ES');
-        document.getElementById('totalFact').innerText = formatCurrency(globalFact);
-        document.getElementById('totalProfit').innerText = formatCurrency(globalProfit);
-        document.getElementById('totalMargin').innerText = avgMargen.toFixed(2) + '%';
+        hasLiveVentasData = true;
+        monthlyTallerMatrix = newTallerMatrix;
 
         initialCategories = Object.values(categoryTotals).map(c => ({
           ...c,
           margen: c.facturado > 0 ? (c.ganancia / c.facturado) * 100 : 0
         }));
 
-        Object.keys(newMonthlyMatrix).forEach(m => {
-          monthlyCategoryMatrix[m] = Object.values(newMonthlyMatrix[m]).map(c => ({
+        for (let m = 1; m <= 12; m++) {
+          monthlyCategoryMatrix[m] = Object.values(newMonthlyMatrix[m] || {}).map(c => ({
             ...c,
             margen: c.facturado > 0 ? (c.ganancia / c.facturado) * 100 : 0
           }));
-        });
-
-        if (selectedMonth === 'ALL') {
-          renderCategories(initialCategories);
-        } else {
-          const activeMatrix = monthlyCategoryMatrix[selectedMonth] || [];
-          renderCategories(activeMatrix);
         }
 
         const updatedMonthlyList = [];
-        for (let m = 1; m <= 11; m++) {
+        for (let m = 1; m <= 12; m++) {
           if (monthTotals[m]) {
             const mFact = monthTotals[m].facturado;
             const mProf = monthTotals[m].ganancia;
@@ -1034,8 +1217,14 @@
               margen: mFact > 0 ? (mProf / mFact) * 100 : 0
             });
           } else {
-            const fallback = monthlyData.find(d => d.mes === m);
-            if (fallback) updatedMonthlyList.push(fallback);
+            updatedMonthlyList.push({
+              mes: m,
+              label: monthNames[m - 1],
+              qty: 0,
+              facturado: 0.00,
+              ganancia: 0.00,
+              margen: 0.00
+            });
           }
         }
 
@@ -1048,6 +1237,9 @@
           monthlyChart.data.datasets[2].data = monthlyData.map(d => d.margen);
           monthlyChart.update();
         }
+
+        // Refrescar la vista del mes actualmente seleccionado (ALL o 1..12) incluyendo KPIs, categorías y taller
+        selectMonth(selectedMonth);
 
         ['ACCESORIOS', 'REPUESTOS', 'APPAREL'].forEach(key => {
           const liveItems = Object.values(maps[key]);
@@ -1073,6 +1265,7 @@
       const badge = document.getElementById('syncStatus');
       badge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-950 text-blue-400 border border-blue-800";
       badge.innerHTML = "● Actualizando...";
+      fetchSheetJSONP('Calc_Data', 'handleLiveCalcData');
       fetchSheetJSONP('Ventas', 'handleLiveVentas');
     }
 
